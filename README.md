@@ -4,18 +4,30 @@
 
 Interfaz interactiva que fusiona un **cerebro neuronal holográfico 3D** (manipulable en 360°) con un **centro de operaciones multiagente** que organiza los 33 agentes de Pay Mex (AG-00 a AG-32), sus vínculos, tareas, métricas, evidencias, aprobaciones e historial.
 
-**Importante:** todo el sistema funciona hoy en **modo DEMO — DATOS SIMULADOS**. Ningún conector real (redes sociales, marketplaces, proveedores, tiendas, pagos) está conectado. Toda cifra, creador, producto y proveedor es ficticio y está etiquetado en pantalla.
+**Importante:** los datos de la app son **DEMO — DATOS SIMULADOS** y están etiquetados en pantalla. Toda cifra, creador, producto y proveedor es ficticio.
+
+Hay conectores reales de servidor para YouTube, Banxico, Shopify (OAuth), WooCommerce y Magento. Están desplegados, pero **ninguno está conectado y verificado**: responden "REQUIERE AUTORIZACIÓN" hasta que se configuren sus variables (ver [`.env.example`](.env.example)).
+
+## Las 7 mejoras (entrega 2026-12-04)
+
+- Matriz existente / parcial / nuevo / bloqueado, arquitectura, variables de entorno, integraciones, limitaciones y próximos hitos: [docs/01-mejoras.md](docs/01-mejoras.md).
+- Pruebas, evidencia de conectores contra producción y lista de capturas: [docs/02-evidencias.md](docs/02-evidencias.md).
+- Diagnóstico previo: [docs/00-diagnostico.md](docs/00-diagnostico.md).
+
+Pestañas nuevas: Radar, Proveedores, Costo y rentabilidad, Pagos y logística, Recorrido. Las pestañas Influencers, Comerciantes y Aprendizaje se ampliaron.
+
+Botones nuevos: **ⓘ Integraciones que Grupo Pay Mex está desarrollando** y **Ver cómo usuario de Pay Mex**.
 
 ## Ejecutar
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 23 pruebas unitarias (Vitest)
+npm test           # 85 pruebas (Vitest): dominio, motor y conectores
 npm run build      # build de producción en dist/
 ```
 
-Parámetros de URL útiles: `?fresh=1` ignora el estado guardado; `?speed=2` acelera la simulación. Rutas: `#/cerebro`, `#/agentes`, `#/tendencias/p1`, `#/influencers`, `#/comerciantes`, `#/aprendizaje`.
+Parámetros de URL útiles: `?fresh=1` ignora el estado guardado; `?speed=2` acelera la simulación. Rutas: `#/cerebro`, `#/agentes`, `#/tendencias/p1`, `#/influencers`, `#/radar`, `#/proveedores/p1`, `#/rentabilidad/p1`, `#/comerciantes`, `#/operaciones`, `#/aprendizaje`, `#/recorrido`. `?cliente=<id>` aísla el estado por cliente.
 
 ## A. Diagnóstico técnico (Fase 1)
 
@@ -55,7 +67,7 @@ Parámetros de URL útiles: `?fresh=1` ignora el estado guardado; `?speed=2` ace
 
 ## E. Pruebas
 
-`npm test`: 23 pruebas pasan. Cubren: 33 agentes con ficha completa; aristas válidas; grafo acíclico; ejecución completa; ningún agente inicia antes que sus dependencias; reintentos acotados; aprobación obligatoria y rechazo sin ejecución; idempotencia; inmutabilidad; costo puesto por Incoterm (EXW/FOB/CIF/DDP); promesa “menor a 30 días” solo con evidencia completa; score explicable; ranking que ignora seguidores; precision/recall/F1, PR-AUC, Brier, ECE, MAE y RMSE.
+`npm test`: 85 pruebas pasan (detalle en [docs/02-evidencias.md](docs/02-evidencias.md)). Las 23 originales cubren: 33 agentes con ficha completa; aristas válidas; grafo acíclico; ejecución completa; ningún agente inicia antes que sus dependencias; reintentos acotados; aprobación obligatoria y rechazo sin ejecución; idempotencia; inmutabilidad; costo puesto por Incoterm (EXW/FOB/CIF/DDP); promesa “menor a 30 días” solo con evidencia completa; score explicable; ranking que ignora seguidores; precision/recall/F1, PR-AUC, Brier, ECE, MAE y RMSE.
 
 ## F. Capturas reales
 
