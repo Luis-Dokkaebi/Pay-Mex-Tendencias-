@@ -13,6 +13,7 @@ Hay conectores reales de servidor para YouTube, Banxico, Shopify (OAuth), WooCom
 - Matriz existente / parcial / nuevo / bloqueado, arquitectura, variables de entorno, integraciones, limitaciones y próximos hitos: [docs/01-mejoras.md](docs/01-mejoras.md).
 - Pruebas, evidencia de conectores contra producción y lista de capturas: [docs/02-evidencias.md](docs/02-evidencias.md).
 - Diagnóstico previo: [docs/00-diagnostico.md](docs/00-diagnostico.md).
+- Video explicativo «Los 33 agentes» (2 min): guion, dirección de arte, prompts de B-roll y render en [docs/03-video.md](docs/03-video.md). Reproductor: `/video.html`; MP4 en `video/pay-mex-33-agentes.mp4`.
 
 Pestañas nuevas: Radar, Proveedores, Costo y rentabilidad, Pagos y logística, Recorrido. Las pestañas Influencers, Comerciantes y Aprendizaje se ampliaron.
 
@@ -23,7 +24,7 @@ Botones nuevos: **ⓘ Integraciones que Grupo Pay Mex está desarrollando** y **
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 85 pruebas (Vitest): dominio, motor y conectores
+npm test           # 100 pruebas (Vitest): dominio, motor, conectores y video
 npm run build      # build de producción en dist/
 ```
 
@@ -67,7 +68,7 @@ Parámetros de URL útiles: `?fresh=1` ignora el estado guardado; `?speed=2` ace
 
 ## E. Pruebas
 
-`npm test`: 85 pruebas pasan (detalle en [docs/02-evidencias.md](docs/02-evidencias.md)). Las 23 originales cubren: 33 agentes con ficha completa; aristas válidas; grafo acíclico; ejecución completa; ningún agente inicia antes que sus dependencias; reintentos acotados; aprobación obligatoria y rechazo sin ejecución; idempotencia; inmutabilidad; costo puesto por Incoterm (EXW/FOB/CIF/DDP); promesa “menor a 30 días” solo con evidencia completa; score explicable; ranking que ignora seguidores; precision/recall/F1, PR-AUC, Brier, ECE, MAE y RMSE.
+`npm test`: 100 pruebas pasan (detalle en [docs/02-evidencias.md](docs/02-evidencias.md); las 15 del video están en `src/video/video.test.ts`). Las 23 originales cubren: 33 agentes con ficha completa; aristas válidas; grafo acíclico; ejecución completa; ningún agente inicia antes que sus dependencias; reintentos acotados; aprobación obligatoria y rechazo sin ejecución; idempotencia; inmutabilidad; costo puesto por Incoterm (EXW/FOB/CIF/DDP); promesa “menor a 30 días” solo con evidencia completa; score explicable; ranking que ignora seguidores; precision/recall/F1, PR-AUC, Brier, ECE, MAE y RMSE.
 
 ## F. Capturas reales
 
