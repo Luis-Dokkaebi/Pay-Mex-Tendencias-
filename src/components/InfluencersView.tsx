@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { CREATORS, DEMO_LABEL, PRODUCTS, type Creator, type Platform } from '../data/demo';
 import { CREATOR_WEIGHTS, rankCreators } from '../domain/influencers';
 import { DemoBadge, Tag } from './Panel';
+import { EntityResolutionTable, InfluencerProfile } from './InfluencerProfile';
 
 const ALL = 'todas';
 
-export function InfluencersView() {
+export function InfluencersView({ selected, onOpen }: { selected?: string; onOpen: (handle?: string) => void }) {
   const [platform, setPlatform] = useState<Platform | typeof ALL>(ALL);
   const [category, setCategory] = useState(ALL);
   const [period, setPeriod] = useState<Creator['period'] | typeof ALL>(ALL);
@@ -68,10 +69,13 @@ export function InfluencersView() {
                 ))}
               </div>
               <p className="tiny muted">Limitaciones: {c.limitations}</p>
+              <button type="button" className="btn small" onClick={() => onOpen(c.handle)}>Ver ficha y comentarios</button>
             </article>
           );
         })}
       </div>
+      <EntityResolutionTable />
+      {selected && <InfluencerProfile handle={selected} onClose={() => onOpen(undefined)} />}
     </div>
   );
 }

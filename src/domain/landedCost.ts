@@ -17,7 +17,11 @@ export interface LandedCostInput {
   ivaRate: number; // IVA de importación (acreditable para contribuyentes)
   brokerFeeMxn: number;
   storageMxn: number;
+  handlingMxn: number; // maniobras y manejo en almacén
+  domesticFreightMxn: number; // puerto/aeropuerto → almacén en México
   lastMilePerUnitMxn: number;
+  paymentFeeRate: number; // comisión del medio de pago internacional sobre la mercancía
+  fxSpreadRate: number; // diferencial de conversión de divisa sobre lo pagado en USD
   contingencyRate: number;
 }
 
@@ -46,7 +50,11 @@ export const DEFAULT_ASSUMPTIONS: Omit<LandedCostInput, 'unitPriceUsd' | 'qty' |
   ivaRate: 0.16,
   brokerFeeMxn: 4500,
   storageMxn: 1800,
+  handlingMxn: 900,
+  domesticFreightMxn: 3500,
   lastMilePerUnitMxn: 85,
+  paymentFeeRate: 0.03,
+  fxSpreadRate: 0.01,
   contingencyRate: 0.05,
 };
 
@@ -68,7 +76,10 @@ export function computeLandedCost(i: LandedCostInput): LandedCostResult {
   const iva = ddp ? 0 : i.ivaRate * (customsValue + tariff + dta);
   const broker = ddp ? 0 : i.brokerFeeMxn;
   const lastMile = i.lastMilePerUnitMxn * i.qty;
-  const subtotal = merch + inland + freight + insurance + tariff + dta + iva + broker + i.storageMxn + lastMile;
+  const paidAbroad = merch + inland + freight + insurance;
+  const paymentFee = i.paymentFeeRate * merch;
+  const fxSpread = i.fxSpreadRate * paidAbroad;
+  const subtotal = merch + inland + freight + insurance + tariff + dta + iva + broker + i.storageMxn + i.handlingMxn + i.domesticFreightMxn + lastMile + paymentFee + fxSpread;
   const contingency = i.contingencyRate * subtotal;
 
   const inc = (x: boolean, t: DataTag): DataTag => (x ? 'incluido en Incoterm' : t);
@@ -82,7 +93,11 @@ export function computeLandedCost(i: LandedCostInput): LandedCostResult {
     { key: 'iva', label: 'IVA de importación (acreditable)', mxn: r2(iva), tag: inc(ddp, 'estimado') },
     { key: 'broker', label: 'Agente aduanal / despacho', mxn: r2(broker), tag: inc(ddp, 'histórico') },
     { key: 'storage', label: 'Almacenaje', mxn: r2(i.storageMxn), tag: 'estimado' },
+    { key: 'handling', label: 'Maniobras y manejo', mxn: r2(i.handlingMxn), tag: 'estimado' },
+    { key: 'domestic', label: 'Transporte nacional (puerto → almacén)', mxn: r2(i.domesticFreightMxn), tag: 'estimado' },
     { key: 'lastMile', label: 'Última milla', mxn: r2(lastMile), tag: 'estimado' },
+    { key: 'paymentFee', label: `Comisión de pago internacional (${(i.paymentFeeRate * 100).toFixed(1)}%)`, mxn: r2(paymentFee), tag: 'estimado' },
+    { key: 'fxSpread', label: `Conversión de divisa (${(i.fxSpreadRate * 100).toFixed(1)}%)`, mxn: r2(fxSpread), tag: 'estimado' },
     { key: 'contingency', label: `Contingencia (${(i.contingencyRate * 100).toFixed(0)}%)`, mxn: r2(contingency), tag: 'estimado' },
   ];
   const total = subtotal + contingency;
@@ -97,7 +112,9 @@ export function computeLandedCost(i: LandedCostInput): LandedCostResult {
       `Arancel ${(i.tariffRate * 100).toFixed(1)}% supuesto; depende de la fracción arancelaria real`,
       'IVA de importación acreditable para contribuyentes; se muestra como flujo de caja',
       'Base aduanera = mercancía + flete + seguro (valor en aduana)',
+      'Comisión de pago y conversión de divisa: supuestos; dependen del proveedor de pagos autorizado',
       'No incluye certificaciones NOM ni muestras',
+      'Impuestos NO definitivos: requieren clasificación arancelaria y revisión de agente aduanal',
     ],
   };
 }

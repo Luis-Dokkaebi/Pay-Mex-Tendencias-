@@ -11,21 +11,33 @@ import { ProductsView } from './components/ProductsView';
 import { InfluencersView } from './components/InfluencersView';
 import { MerchantView } from './components/MerchantView';
 import { LearningView } from './components/LearningView';
+import { RadarView } from './components/RadarView';
+import { SuppliersView } from './components/SuppliersView';
+import { ProfitView } from './components/ProfitView';
+import { OperationsView } from './components/OperationsView';
+import { JourneyView } from './components/JourneyView';
+import { IntegrationsModal } from './components/IntegrationsModal';
+import { PhonePreview } from './components/PhonePreview';
 
 const VIEWS = [
   ['cerebro', 'Cerebro'],
   ['agentes', 'Agentes (33)'],
+  ['radar', 'Radar'],
   ['tendencias', 'Tendencias'],
   ['influencers', 'Influencers'],
+  ['proveedores', 'Proveedores'],
+  ['rentabilidad', 'Costo y rentabilidad'],
   ['comerciantes', 'Comerciantes'],
+  ['operaciones', 'Pagos y logística'],
   ['aprendizaje', 'Aprendizaje'],
+  ['recorrido', 'Recorrido'],
 ] as const;
 type View = (typeof VIEWS)[number][0];
 
 function parseHash(): { view: View; param?: string } {
   const [, view, param] = window.location.hash.split('/');
   const v = VIEWS.find(([k]) => k === view)?.[0] ?? 'cerebro';
-  return { view: v, param: param ? decodeURIComponent(param).slice(0, 20) : undefined };
+  return { view: v, param: param ? decodeURIComponent(param).slice(0, 40) : undefined };
 }
 
 const DEFAULT_OBJECTIVE = 'Detectar productos en tendencia en México esta semana y preparar sourcing en Asia';
@@ -40,6 +52,8 @@ export function App() {
   const [labels, setLabels] = useState(true);
   const [autoRotate, setAutoRotate] = useState(true);
   const [objective, setObjective] = useState(DEFAULT_OBJECTIVE);
+  const [overlay, setOverlay] = useState<null | 'integraciones' | 'telefono'>(null);
+  const closeOverlay = useCallback(() => setOverlay(null), []);
   const selected = nav.idx >= 0 ? nav.list[nav.idx] : null;
 
   useEffect(() => {
@@ -110,6 +124,10 @@ export function App() {
           <input id="obj" value={objective} maxLength={240} onChange={(e) => setObjective(e.target.value)} placeholder="Objetivo para el Meta-Orchestrator…" />
           <button type="submit" className="btn run">▶ Ejecutar</button>
         </form>
+        <div className="topbar-actions">
+          <button type="button" className="btn phone-btn" onClick={() => setOverlay('telefono')}>📱 Ver cómo usuario de Pay Mex</button>
+          <button type="button" className="btn ghost info-btn" onClick={() => setOverlay('integraciones')}>ⓘ Integraciones que Grupo Pay Mex está desarrollando</button>
+        </div>
         <div className="mode">
           <span className="demo-badge strong">{DEMO_LABEL}</span>
           <div className="seg" role="group" aria-label="Modo de datos">
@@ -197,19 +215,27 @@ export function App() {
           <section className="center-view">
             {route.view === 'agentes' && <AgentCatalog state={state} onOpen={openFromElsewhere} />}
             {route.view === 'tendencias' && <ProductsView selectedId={route.param} onSelect={(id) => go('tendencias', id)} onOpenMerchant={() => go('comerciantes')} />}
-            {route.view === 'influencers' && <InfluencersView />}
+            {route.view === 'radar' && <RadarView selectedId={route.param} onSelect={(id) => go('radar', id)} onOpenSuppliers={(id) => go('proveedores', id)} />}
+            {route.view === 'influencers' && <InfluencersView selected={route.param} onOpen={(h) => go('influencers', h)} />}
+            {route.view === 'proveedores' && <SuppliersView key={route.param} productId={route.param} onSelect={(id) => go('proveedores', id)} />}
+            {route.view === 'rentabilidad' && <ProfitView key={route.param} productId={route.param} onSelect={(id) => go('rentabilidad', id)} />}
             {route.view === 'comerciantes' && <MerchantView />}
+            {route.view === 'operaciones' && <OperationsView />}
             {route.view === 'aprendizaje' && <LearningView />}
+            {route.view === 'recorrido' && <JourneyView />}
           </section>
         )}
 
         <RightPanel state={state} onSelectAgent={openFromElsewhere} onOpen={go} />
       </main>
 
+      {overlay === 'integraciones' && <IntegrationsModal onClose={closeOverlay} />}
+      {overlay === 'telefono' && <PhonePreview onClose={closeOverlay} />}
+
       <footer>
         <BottomStrip state={state} onApprove={(id) => transport.approve(id)} onReject={(id) => transport.reject(id)} onSelectAgent={openFromElsewhere} />
         <p className="legal tiny muted">
-          Pay Mex convierte señales de consumo en oportunidades comerciales. Conectores reales (redes sociales, marketplaces, proveedores, tiendas, pagos): <b>pendientes</b>. Todo dato mostrado es simulado y está etiquetado. Bitcoin/stablecoins: opcionales y desacoplados del motor (no implementados).
+          Pay Mex convierte señales de consumo en oportunidades comerciales. Conectores preparados en servidor (YouTube, Banxico, Shopify, WooCommerce, Magento) requieren credenciales: <b>ninguno verificado aún</b>. Datos de demostración etiquetados como DEMO. Pay Mex no es banco ni custodia fondos; Bitcoin/stablecoins son opcionales y desacoplados (no implementados).
         </p>
       </footer>
     </div>

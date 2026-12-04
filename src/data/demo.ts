@@ -4,6 +4,7 @@ import type { TrendSignals } from '../domain/trend';
 import type { CreatorSignals } from '../domain/influencers';
 import type { DeliveryEvidence, DeliveryLeg } from '../domain/delivery';
 import type { DataTag, Incoterm } from '../domain/landedCost';
+import { verificationStatus, type SupplierEvidence, type Verification } from '../domain/suppliers';
 
 export const DEMO_LABEL = 'DEMO — DATOS SIMULADOS';
 export const DEMO_AS_OF = '2026-12-03';
@@ -21,7 +22,9 @@ export interface Supplier {
   country: string;
   city: string;
   foundVia: string;
-  verification: 'no verificado' | 'verificación parcial' | 'verificado con documentos';
+  /** Derivada SIEMPRE de la evidencia: no se puede declarar "verificado" sin ella. */
+  verification: Verification;
+  evidence: SupplierEvidence[];
   spec: string;
   unitPriceUsd: number;
   quoteDate: string;
@@ -72,10 +75,19 @@ const legs = (prod: [number, number], sea: boolean): DeliveryLeg[] => [
   { name: 'Última milla', minDays: 1, maxDays: 3 },
 ];
 
-const supplier = (id: string, p: Partial<Supplier> & Pick<Supplier, 'name' | 'country' | 'city' | 'unitPriceUsd' | 'moq' | 'incoterm'>): Supplier => ({
+type SupplierSeed = Partial<Omit<Supplier, 'verification'>> & Pick<Supplier, 'name' | 'country' | 'city' | 'unitPriceUsd' | 'moq' | 'incoterm'>;
+
+const ev = (type: SupplierEvidence['type'], status: SupplierEvidence['status'], date: string | null = '2026-11-20'): SupplierEvidence => ({
+  type,
+  status,
+  date,
+  source: 'Registro de evidencia DEMO (documento ficticio)',
+});
+
+const supplier = (id: string, p: SupplierSeed): Supplier => ({
   id,
   foundVia: 'Directorio B2B (demo)',
-  verification: 'no verificado',
+  evidence: [],
   spec: 'Según ficha del proveedor',
   quoteDate: '2026-11-29',
   validUntil: '2026-12-29',
@@ -90,9 +102,10 @@ const supplier = (id: string, p: Partial<Supplier> & Pick<Supplier, 'name' | 'co
   risks: [],
   tag: 'indicativo',
   ...p,
+  verification: verificationStatus(p.evidence ?? []),
 });
 
-export const PRODUCTS: Product[] = [
+const BASE_PRODUCTS: Product[] = [
   {
     id: 'p1', name: 'Mini licuadora portátil USB-C', variant: '400 ml, 6 cuchillas', category: 'Cocina', emoji: '🥤', hue: 190,
     market: 'México — CDMX, GDL, MTY (señal demo)',
@@ -112,9 +125,10 @@ export const PRODUCTS: Product[] = [
     ],
     invalidation: ['Intención < 15% por 2 semanas', 'Precio final > $599 MXN', 'Proveedor no verificado', 'Margen < 20%'],
     suppliers: [
-      supplier('s1a', { name: 'Proveedor Demo Shenzhen A', country: 'China', city: 'Shenzhen', unitPriceUsd: 4.8, moq: 500, incoterm: 'FOB', verification: 'verificación parcial', certifications: ['CE (declarado)'], risks: ['Batería: requiere documentación UN38.3 para envío'] }),
+      supplier('s1a', { name: 'Proveedor Demo Shenzhen A', country: 'China', city: 'Shenzhen', unitPriceUsd: 4.8, moq: 500, incoterm: 'FOB', evidence: [ev('licencia comercial', 'verificado'), ev('certificado de producto', 'declarado')], certifications: ['CE (declarado)'], risks: ['Batería: requiere documentación UN38.3 para envío'] }),
       supplier('s1b', { name: 'Proveedor Demo Ningbo B', country: 'China', city: 'Ningbo', unitPriceUsd: 4.2, moq: 1000, incoterm: 'EXW', risks: ['MOQ alto', 'Sin historial verificable'] }),
-      supplier('s1c', { name: 'Proveedor Demo HK Trading C', country: 'Hong Kong', city: 'Kowloon', unitPriceUsd: 5.9, moq: 200, incoterm: 'CIF', verification: 'verificado con documentos', certifications: ['CE', 'RoHS'], risks: ['Intermediario comercial (no fábrica)'] }),
+      supplier('s1d', { name: 'Proveedor Demo Rajkot K', country: 'India', city: 'Rajkot', unitPriceUsd: 5.1, moq: 400, incoterm: 'FOB', productionDays: [12, 20], evidence: [ev('referencias comerciales', 'declarado')], risks: ['Tiempo de producción mayor'] }),
+      supplier('s1c', { name: 'Proveedor Demo HK Trading C', country: 'Hong Kong', city: 'Kowloon', unitPriceUsd: 5.9, moq: 200, incoterm: 'CIF', evidence: [ev('licencia comercial', 'verificado'), ev('auditoría de fábrica', 'verificado', '2026-10-30'), ev('certificado de producto', 'verificado')], certifications: ['CE', 'RoHS'], risks: ['Intermediario comercial (no fábrica)'] }),
     ],
     orderQty: 500,
     deliveryEvidence: { inventoryOrCapacity: true, preparationConfirmed: true, routeConfirmed: true, logisticsDataCurrent: true, customsPlanned: true, lastMileConfirmed: true },
@@ -158,7 +172,7 @@ export const PRODUCTS: Product[] = [
     thesisAgainst: ['Volumen voluminoso: flete por m³', 'Competencia en tiendas departamentales'],
     validation: [{ indicator: 'Conversión', period: '30 días', threshold: '≥ 2%', actual: 'Sin datos (demo)' }],
     invalidation: ['Costo de flete volumétrico eleva costo > 40%'],
-    suppliers: [supplier('s3a', { name: 'Proveedor Demo Guangzhou F', country: 'China', city: 'Cantón', unitPriceUsd: 2.4, moq: 600, incoterm: 'FOB', verification: 'verificación parcial' })],
+    suppliers: [supplier('s3a', { name: 'Proveedor Demo Guangzhou F', country: 'China', city: 'Cantón', unitPriceUsd: 2.4, moq: 600, incoterm: 'FOB', evidence: [ev('licencia comercial', 'verificado'), ev('muestra evaluada', 'pendiente', null)] })],
     orderQty: 600,
     deliveryEvidence: { inventoryOrCapacity: true, preparationConfirmed: true, routeConfirmed: false, logisticsDataCurrent: true, customsPlanned: false, lastMileConfirmed: true },
     deliveryLegs: legs([7, 12], true),
@@ -199,7 +213,7 @@ export const PRODUCTS: Product[] = [
     validation: [{ indicator: 'Tasa de devolución', period: '30 días', threshold: '≤ 5%', actual: 'Sin datos (demo)' }],
     invalidation: ['Sin certificación NOM aplicable', 'Devoluciones > 8%'],
     suppliers: [
-      supplier('s5a', { name: 'Proveedor Demo Dongguan H', country: 'China', city: 'Dongguan', unitPriceUsd: 6.5, moq: 300, incoterm: 'FOB', verification: 'verificado con documentos', certifications: ['CE', 'FCC'], risks: ['NOM mexicana no acreditada aún'] }),
+      supplier('s5a', { name: 'Proveedor Demo Dongguan H', country: 'China', city: 'Dongguan', unitPriceUsd: 6.5, moq: 300, incoterm: 'FOB', evidence: [ev('licencia comercial', 'verificado'), ev('muestra evaluada', 'verificado', '2026-11-12'), ev('certificado de producto', 'verificado')], certifications: ['CE', 'FCC'], risks: ['NOM mexicana no acreditada aún'] }),
       supplier('s5b', { name: 'Proveedor Demo Shenzhen I', country: 'China', city: 'Shenzhen', unitPriceUsd: 5.7, moq: 500, incoterm: 'DDP', risks: ['DDP: confirmar que impuestos estén realmente incluidos'] }),
     ],
     orderQty: 300,
@@ -227,6 +241,34 @@ export const PRODUCTS: Product[] = [
     deliveryLegs: legs([5, 10], false),
   },
 ];
+
+const TOTE: Product = {
+  id: 'p7', name: 'Bolsa tote de algodón estampada', variant: '38×42 cm, 280 g/m²', category: 'Moda / Accesorios', emoji: '👜', hue: 30,
+  market: 'México — CDMX, GDL (señal demo)',
+  signals: { mentionGrowthPct: 58, purchaseIntentShare: 0.24, creatorDiversity: 16, searchGrowthPct: 34, marketplaceMomentum: 0.45, persistenceWeeks: 5, saturation: 0.35, marginPct: 52 },
+  dailyChangePct: 1.2, weeklyChangePct: 8, seasonalFactor: 1, refPriceMxn: [149, 249],
+  competitors: ['Bolsas reutilizables de supermercado', 'Marcas de moda local'],
+  reasons: ['Personalización con estampado', 'Uso diario y regalo corporativo'],
+  thesisFor: [
+    { text: 'Menciones +58% en 2 semanas', date: '2026-12-02', source: SRC, kind: 'observación' },
+    { text: '24% de comentarios con intención alta', date: '2026-12-02', source: SRC, kind: 'observación' },
+    { text: 'Margen estimado 52% con proveedor CIF', date: '2026-12-03', source: 'AG-25 (demo)', kind: 'estimación' },
+  ],
+  thesisAgainst: ['Producto fácil de copiar localmente', 'Requiere etiquetado textil (NOM-004)', 'Valor percibido bajo sin diseño propio'],
+  validation: [{ indicator: 'Conversión', period: '30 días', threshold: '≥ 2%', actual: 'Sin datos (demo)' }],
+  invalidation: ['Sin cumplimiento de etiquetado textil', 'Margen < 25%'],
+  suppliers: [
+    supplier('s7a', { name: 'Proveedor Demo Dhaka L', country: 'Bangladesh', city: 'Daca', unitPriceUsd: 1.15, moq: 1000, incoterm: 'FOB', productionDays: [15, 25], evidence: [ev('licencia comercial', 'verificado'), ev('auditoría de fábrica', 'verificado', '2026-09-18')], certifications: ['Auditoría social (demo)'], risks: ['Producción más larga'] }),
+    supplier('s7b', { name: 'Proveedor Demo Tiruppur M', country: 'India', city: 'Tiruppur', unitPriceUsd: 1.62, moq: 500, incoterm: 'CIF', productionDays: [12, 18], evidence: [ev('licencia comercial', 'verificado')], certifications: ['GOTS (declarado)'] }),
+    supplier('s7c', { name: 'Proveedor Demo Ho Chi Minh N', country: 'Vietnam', city: 'Ho Chi Minh', unitPriceUsd: 1.4, moq: 800, incoterm: 'FOB', productionDays: [10, 16] }),
+    supplier('s7d', { name: 'Proveedor Demo Shaoxing O', country: 'China', city: 'Shaoxing', unitPriceUsd: 1.05, moq: 1000, incoterm: 'EXW', productionDays: [7, 12], risks: ['EXW: recolección y despacho de exportación por cuenta del comprador'] }),
+  ],
+  orderQty: 1000,
+  deliveryEvidence: { inventoryOrCapacity: true, preparationConfirmed: true, routeConfirmed: true, logisticsDataCurrent: true, customsPlanned: false, lastMileConfirmed: true },
+  deliveryLegs: legs([12, 18], true),
+};
+
+export const PRODUCTS: readonly Product[] = [...BASE_PRODUCTS, TOTE];
 
 export type Platform = 'TikTok' | 'Instagram' | 'YouTube' | 'Facebook';
 

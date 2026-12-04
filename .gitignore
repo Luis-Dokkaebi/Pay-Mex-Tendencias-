@@ -4,3 +4,4 @@ dist
 screenshots/*.tmp
 *.tsbuildinfo
 .env*
+!.env.example

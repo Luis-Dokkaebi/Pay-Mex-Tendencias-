@@ -4,6 +4,7 @@
 import { applyEvent, createRun } from './reducer';
 import { planTick, seededRng, type Rng } from './driver';
 import type { EngineEvent, RunState } from './types';
+import { clientKey } from '../data/client';
 
 export type Listener = (state: RunState) => void;
 
@@ -18,8 +19,8 @@ export interface OrchestratorTransport {
   dispose(): void;
 }
 
-const STORAGE_KEY = 'paymex.state.v1';
-const RUNS_KEY = 'paymex.runs.v1';
+const STORAGE_KEY = clientKey('paymex.state.v1');
+const RUNS_KEY = clientKey('paymex.runs.v1');
 const TICK_MS = 250;
 
 export interface RunSummary {
