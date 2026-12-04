@@ -3,3 +3,4 @@ dist
 .vercel
 screenshots/*.tmp
 *.tsbuildinfo
+.env*
