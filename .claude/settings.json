@@ -144,6 +144,17 @@
         ],
         "id": "user-prompt:context-gate",
         "description": "Opt-in checkpoint-and-restart gate (ECC_CONTEXT_GATE_MODE=enforce): at >=90% context, order a clean stopping point, a session-scoped checkpoint under the handoff dir, and a fresh-session resume command. Default mode is advisory — inert, suppresses nothing"
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || exit 0; node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/caveman/caveman-mode-tracker.js\"",
+            "timeout": 30,
+            "statusMessage": "Tracking caveman mode..."
+          }
+        ],
+        "description": "Caveman: caveman-mode-tracker.js"
       }
     ],
     "PreCompact": [
@@ -194,6 +205,17 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || exit 0; node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/caveman/caveman-activate.js\"",
+            "timeout": 30,
+            "statusMessage": "Loading caveman mode..."
+          }
+        ],
+        "description": "Caveman: caveman-activate.js"
       }
     ],
     "PostToolUse": [
@@ -361,8 +383,36 @@
         ],
         "id": "session:end:marker",
         "description": "Session end lifecycle marker (non-blocking)"
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || exit 0; node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/caveman/caveman-stats.js\" --record",
+            "timeout": 5,
+            "statusMessage": "Recording caveman stats..."
+          }
+        ],
+        "description": "Caveman: caveman-stats.js --record"
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || exit 0; node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/caveman/caveman-activate.js\" --subagent",
+            "timeout": 30,
+            "statusMessage": "Loading caveman mode for subagent..."
+          }
+        ],
+        "description": "Caveman: caveman-activate.js --subagent"
       }
     ]
   },
-  "includeCoAuthoredBy": false
+  "includeCoAuthoredBy": false,
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/caveman/caveman-statusline.sh\""
+  }
 }
