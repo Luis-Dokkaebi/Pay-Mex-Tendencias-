@@ -1,95 +1,91 @@
 1
-00:00:01,600 --> 00:00:03,560
-Te la voy a decir sin rodeos.
+00:00:01,000 --> 00:00:02,690
+Te voy a decir la neta.
 
 2
-00:00:03,560 --> 00:00:09,830
+00:00:02,690 --> 00:00:08,670
 Cuando un producto se hace viral, miles preguntan lo mismo: ¿cuánto cuesta y dónde lo compro?
 
 3
-00:00:09,830 --> 00:00:17,250
+00:00:08,670 --> 00:00:15,550
 Si tú lo quieres vender, te topas con pared: traerlo de China sin que te vean la cara ni te ahogue el papeleo.
 
 4
-00:00:17,250 --> 00:00:19,680
+00:00:15,550 --> 00:00:17,910
 Para eso está el cerebro de Pay Mex.
 
 5
-00:00:22,870 --> 00:00:24,830
+00:00:19,910 --> 00:00:22,560
 Son 33 agentes en seis capas.
 
 6
-00:00:24,830 --> 00:00:30,300
+00:00:22,560 --> 00:00:29,050
 Las capas A y B son los sabuesos: leen redes y marketplaces por APIs autorizadas.
 
 7
-00:00:30,300 --> 00:00:36,310
-No les importan los seguidores; buscan intención de compra real, como «¿dónde lo compro?»
+00:00:29,050 --> 00:00:36,810
+No les importan los seguidores; buscan intención de compra real, como cuando alguien pregunta dónde lo compra o pide el link.
 
 8
-00:00:36,310 --> 00:00:37,530
-o «pasen el link».
-
-9
-00:00:37,530 --> 00:00:42,670
+00:00:36,810 --> 00:00:41,570
 Con eso, cada producto recibe un Opportunity Score que te explica el porqué.
 
-10
-00:00:45,870 --> 00:00:48,560
+9
+00:00:43,570 --> 00:00:46,100
 Luego entran los agentes de proveedores.
 
-11
-00:00:48,560 --> 00:00:59,440
+10
+00:00:46,100 --> 00:00:57,280
 Buscan fábricas en China, Hong Kong, Vietnam, India y Bangladesh, revisan su evidencia y las comparan por costo total puesto en México, no por el precio más bajo.
 
-12
-00:00:59,440 --> 00:01:03,740
+11
+00:00:57,280 --> 00:01:01,140
 Ellos preparan la cotización; tú la apruebas antes de que salga.
 
-13
-00:01:06,940 --> 00:01:09,700
+12
+00:01:03,140 --> 00:01:06,120
 Y lo que a todos nos da miedo: la aduana.
 
-14
-00:01:09,700 --> 00:01:16,710
+13
+00:01:06,120 --> 00:01:14,800
 El AG-25 te desglosa IGI, DTA, IVA, flete y despacho antes de que compres, con los supuestos a la vista.
 
-15
-00:01:16,710 --> 00:01:23,250
-Tu agente aduanal confirma la fracción, y cada etapa del envío queda con evidencia y responsable.
+14
+00:01:14,800 --> 00:01:21,510
+Tu agente aduanal confirma la fracción, y cada etapa del envío queda con evidencia y con un responsable.
 
-16
-00:01:23,250 --> 00:01:24,940
+15
+00:01:21,510 --> 00:01:23,120
 Sin sorpresas escondidas.
 
-17
-00:01:28,140 --> 00:01:29,690
+16
+00:01:25,130 --> 00:01:26,820
 ¿Por qué autoevolutivo?
 
-18
-00:01:29,690 --> 00:01:34,140
+17
+00:01:26,820 --> 00:01:31,340
 Porque el AG-32 compara cada predicción con lo que de verdad pasó.
 
-19
-00:01:34,140 --> 00:01:40,410
+18
+00:01:31,340 --> 00:01:38,080
 Si el mercado cambia, entrena un modelo candidato aparte y lo prueba con datos que nunca vio.
 
-20
-00:01:40,410 --> 00:01:46,010
+19
+00:01:38,080 --> 00:01:43,690
 Una persona lo aprueba, y si algo falla, regresa a la versión anterior con un clic.
 
-21
-00:01:49,210 --> 00:01:50,160
+20
+00:01:45,690 --> 00:01:47,180
 Así de simple.
 
-22
-00:01:50,160 --> 00:01:52,270
+21
+00:01:47,180 --> 00:01:49,700
 La demanda ya está en la calle.
 
-23
-00:01:52,270 --> 00:01:55,480
+22
+00:01:49,700 --> 00:01:53,180
 Los agentes hacen la chamba pesada; tú decides.
 
-24
-00:01:55,480 --> 00:01:58,280
+23
+00:01:53,180 --> 00:01:56,080
 Pay Mex: el mundo conectado en tus manos.

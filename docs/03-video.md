@@ -196,7 +196,7 @@ Se reescribieron dos frases del guion porque el TTS las pronunciaba mal:
 
 También «con evidencia y responsable» pasó a «con evidencia y con un responsable», porque se oía «irresponsable».
 
-Las 24 frases se verificaron transcribiéndolas con Whisper (modelo *small*).
+Las 23 frases se verificaron transcribiéndolas con Whisper (modelo *small*). En el MP4 final, cada frase arranca entre 0.04 y 0.10 s después de su subtítulo.
 
 ### Cómo regenerar la voz
 
