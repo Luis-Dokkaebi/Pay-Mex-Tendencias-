@@ -1,6 +1,6 @@
 # Video: «Los 33 agentes autoevolutivos de Pay Mex»
 
-Este documento describe el video explicativo de 2 minutos (119.9 s, 1920×1080, 30 fps). El video se genera con código a partir de la app real.
+Este documento describe el video explicativo de 2 minutos (117.1 s, 1920×1080, 30 fps, con voz en off TTS). El video se genera con código a partir de la app real.
 
 - **Reproductor en el navegador:** `/video.html` (en producción: `https://pay-mex-tendencias.vercel.app/video.html`).
 - **Archivo renderizado:** `video/pay-mex-33-agentes.mp4`, con los subtítulos en `video/pay-mex-33-agentes.srt`.
@@ -40,21 +40,21 @@ Este documento describe el video explicativo de 2 minutos (119.9 s, 1920×1080, 
 
 ## 3. Guion final con tiempos
 
-El ritmo de la voz en off es de 15 caracteres por segundo, con 1.6 s de respiro al inicio y al final de cada escena. Así, cada escena dura lo que dura su locución.
+Cada escena dura lo que dura su locución real: la suma de sus frases TTS medidas, 0.25 s de silencio entre frases y 1.0 s de respiro al inicio y al final de la escena. Cada subtítulo aparece justo cuando empieza su frase. Sin locución medida, la línea de tiempo calcula 15 caracteres por segundo.
 
-### Escena 1 — 0:00–0:21 · «La neta de hacer negocio hoy» · Núcleo AG-00
+### Escena 1 — 0:00–0:19 · «La neta de hacer negocio hoy» · Núcleo AG-00
 
 **Voz en off:**
-«Te la voy a decir sin rodeos. Cuando un producto se hace viral, miles preguntan lo mismo: ¿cuánto cuesta y dónde lo compro? Si tú lo quieres vender, te topas con pared: traerlo de China sin que te vean la cara ni te ahogue el papeleo. Para eso está el cerebro de Pay Mex.»
+«Te voy a decir la neta. Cuando un producto se hace viral, miles preguntan lo mismo: ¿cuánto cuesta y dónde lo compro? Si tú lo quieres vender, te topas con pared: traerlo de China sin que te vean la cara ni te ahogue el papeleo. Para eso está el cerebro de Pay Mex.»
 
 **Visual y animación UI:**
 - **Izquierda:** teléfono con un feed ilustrativo. Muestra el producto héroe (Mini licuadora portátil USB-C), el caption real del creador DEMO y comentarios reales del dataset DEMO. Los comentarios de intención de compra se resaltan en verde. Debajo va la nota «Ilustración con publicaciones y comentarios ficticios de la demo».
 - **Derecha:** primero entra la marca. Después se abre el dashboard real (captura 01). Al final se enciende el botón «▶ Ejecutar», y un anillo que pulsa muestra «33 agentes · 6 capas».
 
-### Escena 2 — 0:21–0:44 · «Los sabuesos digitales» · Capas A y B · AG-01 a AG-14
+### Escena 2 — 0:19–0:43 · «Los sabuesos digitales» · Capas A y B · AG-01 a AG-14
 
 **Voz en off:**
-«Son 33 agentes en seis capas. Las capas A y B son los sabuesos: leen redes y marketplaces por APIs autorizadas. No les importan los seguidores; buscan intención de compra real, como «¿dónde lo compro?» o «pasen el link». Con eso, cada producto recibe un Opportunity Score que te explica el porqué.»
+«Son 33 agentes en seis capas. Las capas A y B son los sabuesos: leen redes y marketplaces por APIs autorizadas. No les importan los seguidores; buscan intención de compra real, como cuando alguien pregunta dónde lo compra o pide el link. Con eso, cada producto recibe un Opportunity Score que te explica el porqué.»
 
 **Visual y animación UI:**
 - El grafo de 33 nodos entra a pantalla completa. La capa A (AG-01 a AG-08) se enciende y luego la capa B (AG-09 a AG-14). Al lado aparece el conteo de agentes por capa.
@@ -63,7 +63,7 @@ El ritmo de la voz en off es de 15 caracteres por segundo, con 1.6 s de respiro 
   - chips de comentarios clasificados: intención, pregunta, objeción y elogio.
 - Corte a la captura del Radar (20). Las barras de los pesos reales del Opportunity Score se llenan en orden. Los pesos son `DEFAULT_WEIGHTS` y suman 100.
 
-### Escena 3 — 0:44–1:05 · «Directo a la fábrica» · Capas C y D · AG-15 a AG-25
+### Escena 3 — 0:43–1:02 · «Directo a la fábrica» · Capas C y D · AG-15 a AG-25
 
 **Voz en off:**
 «Luego entran los agentes de proveedores. Buscan fábricas en China, Hong Kong, Vietnam, India y Bangladesh, revisan su evidencia y las comparan por costo total puesto en México, no por el precio más bajo. Ellos preparan la cotización; tú la apruebas antes de que salga.»
@@ -78,10 +78,10 @@ El ritmo de la voz en off es de 15 caracteres por segundo, con 1.6 s de respiro 
   - margen bruto estimado: 41 %.
 - Insignia «RFQ: requiere aprobación humana».
 
-### Escena 4 — 1:05–1:27 · «El escudo contra la burocracia» · AG-25 · Capa E · AG-31
+### Escena 4 — 1:02–1:24 · «El escudo contra la burocracia» · AG-25 · Capa E · AG-31
 
 **Voz en off:**
-«Y lo que a todos nos da miedo: la aduana. El AG-25 te desglosa IGI, DTA, IVA, flete y despacho antes de que compres, con los supuestos a la vista. Tu agente aduanal confirma la fracción, y cada etapa del envío queda con evidencia y responsable. Sin sorpresas escondidas.»
+«Y lo que a todos nos da miedo: la aduana. El AG-25 te desglosa IGI, DTA, IVA, flete y despacho antes de que compres, con los supuestos a la vista. Tu agente aduanal confirma la fracción, y cada etapa del envío queda con evidencia y con un responsable. Sin sorpresas escondidas.»
 
 **Visual y animación UI:**
 - **Izquierda:** teléfono blanco/esmeralda con la pantalla «Despacho / Aduana». Las 8 líneas del costo puesto aparecen una por una:
@@ -97,7 +97,7 @@ El ritmo de la voz en off es de 15 caracteres por segundo, con 1.6 s de respiro 
 - **Centro:** grafo con las capas E y F encendidas.
 - **Derecha:** captura real de Pagos y logística (27b). Debajo, el tracker de las 9 etapas reales de `SHIPMENT_STAGES`. Las etapas cumplidas se marcan «✓ evidencia» en verde. La etapa actual aparece «en curso» en ámbar y las demás «pendiente».
 
-### Escena 5 — 1:27–1:48 · «Un cerebro que aprende» · Capa F · AG-32
+### Escena 5 — 1:24–1:45 · «Un cerebro que aprende» · Capa F · AG-32
 
 **Voz en off:**
 «¿Por qué autoevolutivo? Porque el AG-32 compara cada predicción con lo que de verdad pasó. Si el mercado cambia, entrena un modelo candidato aparte y lo prueba con datos que nunca vio. Una persona lo aprueba, y si algo falla, regresa a la versión anterior con un clic.»
@@ -111,7 +111,7 @@ El ritmo de la voz en off es de 15 caracteres por segundo, con 1.6 s de respiro 
   - PR-AUC 0.713 → 0.932.
 - Cierre de la escena con la ilustración de entrega: cajas que llegan y un teléfono en «Mis pedidos» con «✓ Entregado · Etapa 9 de 9». La toma lleva la nota «Ilustración».
 
-### Escena 6 — 1:48–2:00 · «Tú decides» · Pay Mex
+### Escena 6 — 1:45–1:57 · «Tú decides» · Pay Mex
 
 **Voz en off:**
 «Así de simple. La demanda ya está en la calle. Los agentes hacen la chamba pesada; tú decides. Pay Mex: el mundo conectado en tus manos.»
@@ -170,13 +170,63 @@ Estas tomas son opcionales. Sirven para sustituir o complementar la ilustración
 - **Sora:** pegar la biblia y la toma tal cual, y pedir 1080p.
 - No pedir el logotipo de Pay Mex a ningún generador de video. El logo se compone encima en edición con el SVG original (sección 7).
 
-## 6. Audio
+## 6. Audio: voz en off TTS
 
-El MP4 no trae locución ni música. Los subtítulos funcionan como voz en off, y el archivo `.srt` trae los tiempos exactos. Para la versión con voz:
+El MP4 trae la locución completa en español de México, generada con [Piper](https://github.com/rhasspy/piper). Piper es un TTS de código abierto que corre en local: no usa API ni llaves.
 
-1. Graba la locución leyendo el guion de la sección 3 a unos 15 caracteres por segundo, o genérala con TTS en español de México.
-2. Si la locución dura más o menos, ajusta `VO_CHARS_PER_SEC` en `src/video/timeline.ts` y vuelve a renderizar. Las escenas y los subtítulos se recalculan solos.
-3. Mezcla la voz con música de fondo con licencia en cualquier editor, o con `ffmpeg -i video.mp4 -i voz.wav -c:v copy -c:a aac -shortest salida.mp4`.
+- **Voz:** `es_MX-claude-high`, de las voces de Piper. Su licencia es Apache-2.0, así que se puede usar comercialmente. Se descartó `es_MX-ald-medium` porque se entendía peor en frases cortas.
+- **Ritmo:** `length_scale` 0.96, un 4 % más rápido que el normal, con 0.25 s entre frases.
+- **Volumen:** normalizado a −16 LUFS, con pico de −1.5 dBTP. Va en AAC estéreo a 160 kbps y 48 kHz.
+- **Música:** el video no trae música de fondo.
+
+### Pronunciación
+
+El subtítulo muestra el texto original. El TTS recibe una versión corregida (`ttsText` en `src/video/timeline.ts`):
+
+| Texto | Lo que lee el TTS | Motivo |
+|---|---|---|
+| `AG-25` | «a ge 25» | Sin el cambio decía «ag». |
+| `Pay Mex` | «Pey Mex» | Sin el cambio decía «pai meks». |
+| `capas A y B` | «capas: A, y B,» | Las letras se encimaban. |
+| `«` `»` | se quitan | Las comillas no se leen. |
+
+Se reescribieron dos frases del guion porque el TTS las pronunciaba mal:
+- «Te la voy a decir sin rodeos» pasó a «Te voy a decir la neta».
+- «como «¿dónde lo compro?» o «pasen el link»» pasó a «como cuando alguien pregunta dónde lo compra o pide el link».
+
+También «con evidencia y responsable» pasó a «con evidencia y con un responsable», porque se oía «irresponsable».
+
+Las 24 frases se verificaron transcribiéndolas con Whisper (modelo *small*).
+
+### Cómo regenerar la voz
+
+Los pasos van en este orden: la duración de las escenas depende del audio.
+
+1. Instala Piper y descarga la voz (archivos `.onnx` y `.onnx.json` de `rhasspy/piper-voices`, ruta `es/es_MX/claude/high`):
+
+```bash
+pip install piper-tts
+```
+
+2. Sintetiza. Este paso escribe los WAV por frase y `src/video/voTimings.ts` con las duraciones medidas:
+
+```bash
+python scripts/voiceover.py synth --voice es_MX-claude-high.onnx --clips vo-clips --length-scale 0.96 --gap 0.25
+```
+
+3. Compila y renderiza el video sin audio (sección 8), por ejemplo a `silent.mp4`.
+
+4. Mezcla. Este paso coloca cada clip en el segundo de su subtítulo, normaliza y agrega el audio al MP4:
+
+```bash
+python scripts/voiceover.py mix --clips vo-clips --video silent.mp4 --out video/pay-mex-33-agentes.mp4 --audio-out public/audio/pay-mex-voz.m4a
+```
+
+`--audio-out` guarda además solo el audio. El reproductor web `/video.html` lo carga y lo usa como reloj, para que la voz y los subtítulos vayan juntos.
+
+Si cambias el guion, repite los cuatro pasos. Si las duraciones guardadas ya no cuadran con el número de frases de una escena, esa escena vuelve a calcularse con caracteres por segundo, y una prueba falla para avisarte.
+
+Para usar una voz humana en lugar del TTS, graba cada frase por separado con el nombre que usa `synth` (`gancho-00.wav`, etc.). Los WAV deben ser mono de 16 bits. Luego ajusta `voTimings.ts` con sus duraciones, o escribe un paso que las mida, y sigue en el paso 3.
 
 ## 7. Logotipo original
 
@@ -201,7 +251,7 @@ npx vite preview --port 4173
 node scripts/render-video.cjs http://localhost:4173 video/pay-mex-33-agentes.mp4
 ```
 
-El script abre `video.html?render=1` en Chromium (Playwright). Captura los 3,597 cuadros y los codifica con ffmpeg (H.264, CRF 24, yuv420p, *faststart*). También escribe el `.srt` junto al MP4. Termina con código 1 si la página reporta errores.
+El script abre `video.html?render=1` en Chromium (Playwright). Captura los 3,513 cuadros y los codifica con ffmpeg (H.264, CRF 24, yuv420p, *faststart*). También escribe el `.srt` junto al MP4. Termina con código 1 si la página reporta errores.
 
 Para revisar cuadros sueltos sin renderizar todo:
 

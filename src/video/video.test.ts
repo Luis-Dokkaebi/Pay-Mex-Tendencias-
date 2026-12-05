@@ -5,7 +5,8 @@ import { opportunityFor } from '../data/radar';
 import { computeLandedCost, DEFAULT_ASSUMPTIONS, type Incoterm } from '../domain/landedCost';
 import { clamp, easeInOut, tween } from './anim';
 import { buildFacts, groupCustoms, HERO_PRODUCT_ID, pickComments } from './facts';
-import { CAPTIONS, captionAt, DURATION_SEC, FPS, SCENES, sceneAt, sceneCaptions, toSrt, TOTAL_FRAMES } from './timeline';
+import { buildScenes, CAPTIONS, captionAt, DURATION_SEC, FPS, SCENE_PADDING_SEC, SCENE_SEEDS, SCENES, sceneAt, sceneCaptions, splitSentences, toSrt, TOTAL_FRAMES, ttsText, voPlan, voSeconds, type VoTimings } from './timeline';
+import { VO_TIMINGS } from './voTimings';
 
 describe('timeline del video', () => {
   it('dura entre 90 y 120 segundos, como pide el brief', () => {
@@ -111,5 +112,46 @@ describe('helpers', () => {
     expect(tween(0, 1, 2)).toBe(0);
     expect(tween(5, 1, 2, 10, 20)).toBe(20);
     expect(easeInOut(0.5)).toBeCloseTo(0.5);
+  });
+});
+
+describe('locución TTS', () => {
+  const seed = SCENE_SEEDS[0];
+  const n = splitSentences(seed.vo).length;
+  const timings: VoTimings = { voice: 'test', sentenceGapSec: 0.5, scenes: { [seed.id]: Array.from({ length: n }, () => 2) } };
+
+  it('ttsText corrige siglas y marca solo para la voz', () => {
+    expect(ttsText('El AG-25 y el AG-32 de Pay Mex.')).toBe('El a ge 25 y el a ge 32 de Pey Mex.');
+    expect(ttsText('un Opportunity Score')).toBe('un Oportúniti Escór');
+    expect(ttsText('como «pasen el link».')).toBe('como pasen el link.');
+  });
+
+  it('con duraciones medidas, la escena dura voz + silencios + respiros', () => {
+    const [scene] = buildScenes([seed], timings);
+    expect(scene.end).toBeCloseTo(n * 2 + 0.5 * (n - 1) + SCENE_PADDING_SEC * 2, 2);
+  });
+
+  it('cada subtítulo empieza donde empieza su clip de audio', () => {
+    const [scene] = buildScenes([seed], timings);
+    const caps = sceneCaptions(scene, timings);
+    caps.forEach((c, i) => expect(c.start).toBeCloseTo(SCENE_PADDING_SEC + i * 2.5, 2));
+    expect(caps[caps.length - 1].end).toBeCloseTo(caps[caps.length - 1].start + 2, 2);
+  });
+
+  it('ignora duraciones que ya no cuadran con el guion y usa caracteres por segundo', () => {
+    const stale: VoTimings = { ...timings, scenes: { [seed.id]: [2] } };
+    const [scene] = buildScenes([seed], stale);
+    expect(scene.end).toBeCloseTo(voSeconds(seed.vo) + SCENE_PADDING_SEC * 2, 2);
+  });
+
+  it('las duraciones guardadas cuadran con el guion actual', () => {
+    if (!VO_TIMINGS) return;
+    SCENE_SEEDS.forEach((s) => expect(VO_TIMINGS?.scenes[s.id]).toHaveLength(splitSentences(s.vo).length));
+  });
+
+  it('el plan de locución coincide con los subtítulos', () => {
+    const plan = voPlan();
+    expect(plan.map((p) => p.start)).toEqual(CAPTIONS.map((c) => c.start));
+    expect(plan.every((p) => p.tts.length > 0)).toBe(true);
   });
 });

@@ -18,6 +18,8 @@ declare global {
 }
 
 const RENDER = new URLSearchParams(window.location.search).has('render');
+/** Locución TTS (la genera scripts/voiceover.py mix --audio-out). */
+const VOICE_URL = '/audio/pay-mex-voz.m4a';
 
 async function logoExists(): Promise<boolean> {
   try {
@@ -41,6 +43,7 @@ function App() {
   const [playing, setPlaying] = useState(false);
   const [scale, setScale] = useState(1);
   const startRef = useRef<{ at: number; frame: number } | null>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -71,16 +74,24 @@ function App() {
 
   useEffect(() => {
     if (!playing) return;
+    const audio = audioRef.current;
+    if (audio) {
+      audio.currentTime = frame / FPS;
+      audio.play().catch(() => undefined); // sin audio, el reloj del navegador sigue mandando
+    }
     let raf = 0;
     const tick = (now: number) => {
       if (!startRef.current) startRef.current = { at: now, frame };
-      const next = startRef.current.frame + Math.floor(((now - startRef.current.at) / 1000) * FPS);
+      // El audio es el reloj maestro cuando está sonando: así voz y subtítulos no se desfasan.
+      const next = audio && !audio.paused
+        ? Math.floor(audio.currentTime * FPS)
+        : startRef.current.frame + Math.floor(((now - startRef.current.at) / 1000) * FPS);
       if (next >= TOTAL_FRAMES) { setFrame(TOTAL_FRAMES - 1); setPlaying(false); return; }
       setFrame(next);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); startRef.current = null; };
+    return () => { cancelAnimationFrame(raf); startRef.current = null; audio?.pause(); };
   }, [playing]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!ready) return <p className="loading" role="status">Cargando video…</p>;
@@ -95,7 +106,8 @@ function App() {
         <button type="button" onClick={() => { if (frame >= TOTAL_FRAMES - 1) setFrame(0); setPlaying((p) => !p); }}>{playing ? '❚❚ Pausa' : '▶ Reproducir'}</button>
         <input type="range" aria-label="Posición" min={0} max={TOTAL_FRAMES - 1} value={frame} onChange={(e) => { setPlaying(false); setFrame(Number(e.target.value)); }} />
         <span className="time">{sec.toFixed(1)} / {DURATION_SEC.toFixed(1)} s</span>
-        <span className="note">Sin locución: los subtítulos son la voz en off. {logo ? '' : 'Logotipo original pendiente (/brand/paymex-logo.svg).'}</span>
+        <span className="note">Voz en off TTS (Piper, es-MX). {logo ? '' : 'Logotipo original pendiente (/brand/paymex-logo.svg).'}</span>
+        <audio ref={audioRef} src={VOICE_URL} preload="auto" />
       </div>
     </div>
   );
